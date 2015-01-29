@@ -1,7 +1,7 @@
 因为wiki页面用markdown书写，在此简单介绍下markdown的用法。
 
 注：github 支持markdown编辑器，可以通过上方的write和preview 进行编辑和预览切换。
-以下内容转载https://github.com/younghz/Markdown，转载请注明出处。
+以下内容转载 https://github.com/younghz/Markdown 转载请注明出处。
 
 ## 主要内容 ##
 >#### MARKDOWN是_什么_？ ####
