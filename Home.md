@@ -6,4 +6,4 @@
 4. aadl
 5. taste
 6. rtems
-7. linux
+7. [linux](https://github.com/HPECLab/tutorials/wiki/Linux%E7%9B%B8%E5%85%B3)
