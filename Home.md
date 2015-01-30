@@ -5,5 +5,5 @@
 3. [github](https://github.com/HPECLab/tutorials/wiki/github-%E5%85%A5%E9%97%A8%E8%B5%84%E6%96%99)
 4. aadl
 5. taste
-6. rtems
+6. [rtems](https://github.com/HPECLab/tutorials/wiki/rtems)
 7. [linux](https://github.com/HPECLab/tutorials/wiki/Linux%E7%9B%B8%E5%85%B3)
