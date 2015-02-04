@@ -1,7 +1,9 @@
 因为wiki页面用markdown书写，在此简单介绍下markdown的用法。
 
 注：github 支持markdown编辑器，可以通过上方的write和preview 进行编辑和预览切换。
-以下内容转载 https://github.com/younghz/Markdown 转载请注明出处。
+以下内容转载 https://github.com/younghz/Markdown 转载请注明出处。  
+注2: pandoc可以将markdown文件转为html，pdf，但转为pdf需要安装latex环境，较为复杂，建议先转为html，再通过chrome打开html
+文件并打印为pdf。
 
 ## 主要内容 ##
 >#### MARKDOWN是_什么_？ ####
