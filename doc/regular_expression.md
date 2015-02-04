@@ -1,3 +1,5 @@
+##Author: YangJian
+##Email : <yangjianzjucs@gmail.com>
 #常用正则表达式命令
 `grep -n` 显示行号
 
