@@ -1,0 +1,142 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title></title>
+  <style type="text/css">code{white-space: pre;}</style>
+</head>
+<body>
+<h1 id="bash-cheatsheet">bash cheatsheet</h1>
+<h4 id="author-yangjian">Author: YangJian</h4>
+<h4 id="email-yangjianzjucsgmail.com">Email : <script type="text/javascript">
+<!--
+h='&#x67;&#x6d;&#x61;&#x69;&#108;&#46;&#x63;&#x6f;&#x6d;';a='&#64;';n='&#x79;&#x61;&#110;&#x67;&#106;&#x69;&#x61;&#110;&#122;&#106;&#x75;&#x63;&#x73;';e=n+a+h;
+document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+e+'<\/'+'a'+'>');
+// -->
+</script><noscript>&#x79;&#x61;&#110;&#x67;&#106;&#x69;&#x61;&#110;&#122;&#106;&#x75;&#x63;&#x73;&#32;&#x61;&#116;&#32;&#x67;&#x6d;&#x61;&#x69;&#108;&#32;&#100;&#x6f;&#116;&#32;&#x63;&#x6f;&#x6d;</noscript></h4>
+<h2 id="变量的显示与设置">变量的显示与设置</h2>
+<p><code>echo $myname</code> 显示变量</p>
+<p><code>myname=YJ</code> 设置变量 <code>unset myname</code> 取消变量 ###变量的设置规则 ### 1. 变量与变量内容以=连接</p>
+<pre><code>`myname=YJ`</code></pre>
+<ol start="2" style="list-style-type: decimal">
+<li><p>等号两边不能直接连空格</p>
+<code>mynmae= YJ Good</code> #wrong</li>
+<li>如有空格用双引号或单引号结合起来
+<ul>
+<li><p>双引号内$保持原本特性</p>
+<code>var= &quot;lang is $LANG&quot;</code> 则 <code>echo $var</code> 可得 <code>lang is en_US</code></li>
+<li><p>单引号$仅为普通字符</p></li>
+</ul></li>
+<li>可以用</li>
+<li>在一串命令中，还需要通过其他命令提供信息时用`命令`，或<span class="math">$(命令) 如 `version =$</span>(uname -r)`</li>
+<li><p>若该变量为增加内容时可用<em><span class="math"><em>变</em><em>量</em> * <em>或</em> * </span>变量</em></p>
+<code>PATH=$PATH:/home/bin</code></li>
+<li><p>若该变量需要在当前shell里生效，则用export导出为当前环境变量 <code>export PATH</code></p></li>
+</ol>
+<p>======== ##环境变量 <code>env</code> 显示当前环境变量 <code>set</code> 显示环境变量与自定义变量(shell下自定义的变量) &gt; 环境变量与自定义变量的区别在于子进程仅会继承环境变量而不会继承自定义变量，故若想在子进程里使用自定义变量须先将自定义变量用export导出为环境变量</p>
+<h2 id="特殊环境变量">特殊环境变量</h2>
+<ul>
+<li><p>PS1(提示符设置)</p>
+<pre><code>   \u 用户当前账号
+   \W 当前目录名，只显示最后一个目录名
+   \w 当前目录名，会显示完整目录名</code></pre></li>
+<li>$ 当前shell的进程号 <code>echo $$</code> 得到 19644</li>
+<li>? 上个执行命令的回传码 <code>echo $?</code> 若上一进程正常终止，则为0</li>
+<li><p>OSTYPE,HOSTTYPE,MACHTYPE 在我的电脑上会显示</p>
+<pre><code>    $ echo $OSTYPE 
+        x86_64
+    $ echo $HOSTTYPE
+        darwin14
+    $ echo $MACHTYPE
+        x86_64-apple-darwin14</code></pre></li>
+</ul>
+<h1 id="语系变量">语系变量</h1>
+<p><code>$ locale -a</code> 查看所有语系</p>
+<h1 id="变量读取数组与声明">变量读取，数组与声明</h1>
+<ul>
+<li><h2 id="read-读取来自键盘输入的变量">read 读取来自键盘输入的变量</h2>
+<pre><code>read [-pt] variable 
+-p :后接提示符
+-t  :后接等待的秒数 若规定时未输入则为原来的值
+read name
+read -p &quot;Please Enter your name &quot; name
+read -p &quot;Please Enter your name in 3 seconds &quot; -t 3 name</code></pre></li>
+<li><h2 id="declaretypeset-声明变量的类型">declare/typeset 声明变量的类型</h2>
+<pre><code>-a : 数组类型
+-i  :  整数类型
+-x : 将变量变成环境变量 与export 类似
+-r ：将变量声明为只读变量 
+-p : 列出变量类型
+$ sum=1+2+3
+$ echo $sum
+1+2+3
+$ declare -i sum
+$ sum=1+2+3
+$ echo $sum
+6</code></pre>
+<ul>
+<li>变量类型默认为字符串</li>
+<li>bash环境中的数值运算，仅能为整数</li>
+<li><p>数组变量</p>
+<pre><code>#!/usr/bin/bash
+declare -a var
+var[1]=&quot;hello&quot;
+var[2]=&quot;world&quot;
+for i in 1 2
+do
+    echo &quot;${var[$i]}&quot;
+done</code></pre></li>
+</ul></li>
+</ul>
+<h1 id="命令别名">命令别名</h1>
+<p><code>alias rm = 'rm -i'</code> <code>unalias rm</code> #历史命令 <code>history n</code> 最近n条命令行<br /><code>history -w</code> 将目前数据写入~/.bash_history<br /><code>echo $HISTSIZE</code><br /><code>!number</code> 执行第n条历史命令<br /><code>!!</code> 执行上一条命令<br /><code>history</code> 显示历史命令</p>
+<ul>
+<li>历史记录文件保存在~/.bash_history 该文件在shell注销时更新或通过history -w 强制更新，所以当开多个shell窗口时并不会同时记录多个窗口的历史命令</li>
+</ul>
+<h1 id="路径与命令查找顺序">路径与命令查找顺序</h1>
+<ol style="list-style-type: decimal">
+<li>以相对/绝对路径执行命令，例如 “/bin/ls&quot; 或&quot;./ls&quot;;</li>
+<li>由alias找到该命令来执行</li>
+<li>由bash内置的(builtin)命令来执行</li>
+<li>通过$PATH这个变量的顺序找到第一个命令来执行</li>
+</ol>
+<h1 id="bash的环境配置文件">bash的环境配置文件</h1>
+<ul>
+<li>login shell 与 nonlogin shell
+<ul>
+<li>loginshell 是需要登录的shell，如tty1-ttyy窗口，nonlogin shell 是不需要登录的shell</li>
+<li>loginshell 会读取以下两个配置文件
+<ol style="list-style-type: decimal">
+<li>/etc/profile 为系统整体配置文件，勿轻易修改</li>
+<li>~/.bash_profile 或 ~/.bash_login 或 ~/.profile ：属于用户个人设置，可以自由修改，且login shell 只会读取三者之一，按顺序读取，若无该文件则读下一文件，否有则读取当前文件即可</li>
+</ol></li>
+</ul></li>
+<li>nonlogin shell 如要读取配置文件需要用<code>source 配置文件名</code> 或 <code>. 配置文件名</code></li>
+<li>nonlogin shell 会读取<em>.bashrc</em></li>
+<li>/etc/man.config 管理查找man page 的路径<br /></li>
+<li>~/.bash_logout 记录了注销时该执行什么操作</li>
+</ul>
+<h1 id="常用组合按键">常用组合按键</h1>
+<ul>
+<li>^C: 终止当前命令</li>
+<li>^D: 输入结束</li>
+<li>^M: Enter</li>
+<li>^S: 暂停屏幕输出</li>
+<li>^Q:恢复屏幕输出</li>
+<li>^U: 删除整行</li>
+<li>^Z: 暂停目前命令</li>
+</ul>
+<h1 id="通配符">通配符</h1>
+<pre><code>* ：代表0到无穷多个任意字符
+? : 代表一个任意字符
+[] : [abcd] 代表 a,b,c,d中任意一个字符
+[-]: [0-9] 代表0到9中任意一个字符
+[^]: 反向选择 [^abc] 代表非abc得任意字符</code></pre>
+<h1 id="bash里的特殊字符">bash里的特殊字符</h1>
+<p><strong>在正则表达式或字符串里使用这些字符需要转义</strong> # 批注符号   转义符号 | 管道 ; 连续命令的分隔符<br /> ~ 用户主文件夹 $ 使用变量前导符 &amp; 作业控制，将命令变成背景下工作 ！逻辑运算非 / 目录符号 &gt;,&gt;&gt; 重定向输出，分别表示”替换“和”累加“ &lt;,&lt;&lt; 重定向输入， ‘’ 单引号，不具有变量替换功能 &quot;&quot; 双引号，具有变量替换功能 `` 中间放可执行的命令，等价于$(命令) () 中间为子shell的起始和结束 {} 中间为命令块的组合</p>
+<h1 id="数据流重定向">数据流重定向</h1>
+<p><code>cat &gt; catfile &lt;&lt; &quot;eof&quot;</code> 键盘输入 eof 时停止</p>
+</body>
+</html>
