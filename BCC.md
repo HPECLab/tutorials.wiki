@@ -1,5 +1,5 @@
 #一、介绍
-  BCC(Bare-C Cross-Compiler)，LEON3处理器的交叉编译器，允许编译tasking和non-tasking C、C++应用程序，支持硬、软浮点操作SPARC V8乘法和除法指令，也可以用来编译eCos内核。  
+ BCC(Bare-C Cross-Compiler)，LEON3处理器的交叉编译器，允许编译tasking和non-tasking C、C++应用程序，支持硬、软浮点操作SPARC V8乘法和除法指令，也可以用来编译eCos内核。  
 BCC由如下包组成：  
 GNU GCC C/C++ compiler v3.4.4, v4.4.2  
 Newlib C-library v 1.13.1  
@@ -44,7 +44,7 @@ mkprom2 -freq 40 -rmw hello.o -msoft-float
 $ sparc-elf-gcc -g -O2 hello.c -o hello -msoft-float  
 $ mkprom2 hello -o hello.exe -msoft-float  
 $ sparc-elf-objcopy -O srec hello.exe hello.srec  
-(五) Newlib C-library
+##(五) Newlib C-library
 #三、执行和调试
 ##(一) TSIM模拟器和GRMON调试监视器
 LEON应用程序可以在TSIM模拟器或者通过GRMON调试监视器在目标机硬件上进行调试。TSIM和GRMON均可连接至GNU调试器（sparc-elf-gdb）
