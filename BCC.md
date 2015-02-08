@@ -39,7 +39,7 @@ BCC支持在PROM中运行的应用程序，但数据、栈位于ram中，PROM应
 sparc-elf-gcc -msoft-float -c -g -O2 hello.c  
 2、	创建最终的prom镜像  
 mkprom2 -freq 40 -rmw hello.o -msoft-float  
-一个PROM应用程序，代码（.txt段）在prom中，数据（.data和.bss）在RAM中，启动时，.data段从prom拷贝至ram，.bss段清零。PROM应用程序从地址0x0处链接，data段默认链接到0x40000000,但可以通过gcc的-Tdata=<address>选项改变（mkprom），-msoft-float选项对于mkprom也是必须的如果没有FPU。当使用GRMON或gdb调试prom程序时，仅硬件断点可用。
+一个PROM应用程序，代码（.txt段）在prom中，数据（.data和.bss）在RAM中，启动时，.data段从prom拷贝至ram，.bss段清零。PROM应用程序从地址0x0处链接，data段默认链接到0x40000000,但可以通过gcc的-Tdata=address选项改变（mkprom），-msoft-float选项对于mkprom也是必须的如果没有FPU。当使用GRMON或gdb调试prom程序时，仅硬件断点可用。
 ##(四) 例子
 $ sparc-elf-gcc -g -O2 hello.c -o hello -msoft-float  
 $ mkprom2 hello -o hello.exe -msoft-float  
