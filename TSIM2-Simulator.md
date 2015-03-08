@@ -2,8 +2,8 @@
 ## 简介
 TSIM是一个SPARC处理器架构的通用模拟器，可以模拟基于ERC32和LEON系列处理器的计算机系统。
 TSIM具有如下特性：
-——模拟ERC32、LEON2/3/4架构的处理器
-——卓越的性能：高端PC机上指令执行速度可达到60MIPS
+<br>——模拟ERC32、LEON2/3/4架构的处理器
+<br>——卓越的性能：高端PC机上指令执行速度可达到60MIPS
 ——处理器待机模式，允许超实时仿真
 ——单独运行模式和远程gdb连接模式
 ——可以提供库来拓展模拟器架构
@@ -174,4 +174,3 @@ watch address
 wmem, wmemh, wmemb address value
 xwmem asi address value
 ## 动态调试信息
-
