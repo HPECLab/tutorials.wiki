@@ -1,14 +1,11 @@
 # 简介
 TSIM是一个SPARC处理器架构的通用模拟器，可以模拟基于ERC32和LEON系列处理器的计算机系统。
 TSIM具有如下特性：
-
-• Emulation of ERC32 and LEON2/3/4 processors
-
-• Superior performance: up to 60 MIPS on high-end PC (Intel i7-2600K @3.4GHz)
-
-• Accelerated processor standby mode, allowing faster-than-realtime simulation speeds
-• Standalone operation or remote connection to GNU debugger (gdb)
-• Also provided as library to be included in larger simulator frameworks
+  • Emulation of ERC32 and LEON2/3/4 processors
+  • Superior performance: up to 60 MIPS on high-end PC (Intel i7-2600K @3.4GHz)
+  • Accelerated processor standby mode, allowing faster-than-realtime simulation speeds
+  • Standalone operation or remote connection to GNU debugger (gdb)
+  • Also provided as library to be included in larger simulator frameworks
 • 64-bit time for practically unlimited simulation periods
 • Instruction trace buffer
 • EDAC emulation (ERC32)
